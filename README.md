@@ -1,0 +1,29 @@
+# Tiny Checkers — the strongest checkers engine in 4 KB of Python
+
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/go1933/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/go1933/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
+A bitboard alpha-beta checkers engine in 4,076 bytes of Python 3.13 (stdlib only):
+negamax with capture-extension quiescence, iterative deepening on a fixed
+6,000-node budget, a transposition table kept across moves, killer + history
+move ordering, and the house evaluation (material + piece-square + trade term).
+The golfed source is shipped as a zlib-compressed base85 payload with a tiny
+unpacker — the whole file is self-contained and deterministic (fixed node
+count, no clock, seeded Zobrist only).
+
+Practice trials (kit env + scorer, 24 games each): mean Elo **1173.4** over
+7 instances (1175 / 1138 / 1118 / 1291 / 1135 / 1201 / 1156), 38W / 93D / 37L.
+Perft from the start position: 7 / 49 / 302 / 1469 / 7361 (depths 1–5).
+
+## Run
+
+```sh
+MAKEFUN_ENV_URL=http://127.0.0.1:PORT python3 main.py
+```
+
+The engine talks HTTP to the env (`POST /game`, `POST /move`, `POST /resign`)
+and plays until the trial ends. It never crashes on an illegal position: any
+error falls back to the first legal move.
+
+Entered on [make.fun](https://make.fun/bounty/tiny-checkers-01-run-20261201?ref=0x6281).
